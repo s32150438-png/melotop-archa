@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>THE LAST ORNAMENT — MeloTop</title>
+<style>
+:root{--bg:#070b24;--card:#fffaf0;--ink:#16302b;--gold:#fbbf24;--mint:#5eead4;--txt:#f5f7ff;--mut:#a5b4dc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:linear-gradient(#070b24,#16124a 70%,#241552);color:var(--txt);font-family:-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;overflow-x:hidden}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+#app{position:relative;z-index:1;max-width:460px;margin:0 auto;padding:18px 14px 50px;text-align:center}
+.brand{color:var(--mint);font-weight:700;font-size:15px;letter-spacing:.5px}
+h1{font-size:34px;line-height:1.1;margin:6px 0 10px;font-weight:800;word-break:break-word}
+h1.big{color:var(--gold);letter-spacing:3px;font-size:30px;text-shadow:0 0 22px #fbbf2480}
+.sub{color:var(--mut);font-size:15px;margin:4px 0 12px}
+.pill{display:inline-block;padding:10px 20px;border-radius:30px;border:2px solid #3b4a86;background:#1a2358;font-weight:700;color:var(--gold);margin:4px 0}
+.cd{background:#ffffff14;border:2px solid #ffffff22;border-radius:22px;padding:12px;margin:12px 0}
+.cd small{color:var(--mint);font-weight:800;letter-spacing:1px}
+.cd div.g{display:flex;gap:8px;margin-top:8px}
+.cd div.g span{flex:1;background:#ffffff14;border-radius:14px;padding:8px 0;font-size:30px;font-weight:800}
+.cd div.g span i{display:block;font-style:normal;font-size:12px;color:var(--mut);font-weight:500}
+svg.tree{width:100%;max-width:400px;display:block;margin:6px auto}
+.sheet{background:var(--card);color:var(--ink);border-radius:26px;padding:16px;margin:14px 0;text-align:left}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:16px;border:0;border-radius:16px;font-size:18px;font-weight:800;margin:10px 0;cursor:pointer;color:#3b2500;background:linear-gradient(#fcd34d,#f59e0b);box-shadow:0 5px 0 #b45309}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #b45309}
+.btn.w{background:#fff;color:var(--ink);box-shadow:0 5px 0 #e7dcc3;border:2px solid #efe6d2}
+.lnk{background:none;border:0;color:#0f766e;font-weight:700;font-size:15px;text-decoration:underline;margin:6px 8px;cursor:pointer}
+.lnk.d{color:#fb7185;text-decoration:none}
+.lnk.l{color:var(--txt);text-decoration:none;font-size:17px;display:block;margin:12px auto}
+.lv{display:inline-block;background:#e8eef5;border-radius:22px;padding:8px 16px;font-weight:800;font-size:18px}
+.prog{height:14px;background:#f0e6d2;border-radius:10px;margin:14px 0 10px;overflow:hidden}
+.prog div{height:100%;background:linear-gradient(90deg,#fb923c,#f43f5e);border-radius:10px}
+.box{display:flex;gap:14px;align-items:center;background:#fffaf0;color:var(--ink);border-radius:26px;padding:16px;margin:14px 0;text-align:left}
+.box .ic{font-size:48px;background:#fbcfe8;border-radius:20px;padding:12px}
+.card2{display:flex;gap:12px;align-items:center;text-align:left;border-radius:26px;padding:16px;margin:12px 0;border:2px solid #ffffff2a;background:linear-gradient(90deg,#1e2d6b,#2a2060)}
+.card2 b{font-size:19px;display:block}.card2 span{color:var(--mut);font-size:14px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #eee3cc;font-size:18px;font-weight:600}
+.row:last-child{border:0}
+.av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px}
+.sc{margin-left:auto;background:#e5e7eb;border-radius:14px;padding:8px 12px;font-weight:800}
+.sc.g{background:#d1fae5;color:#047857}
+.ttl{display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:800;margin-bottom:6px}
+input[type=text]{width:100%;padding:15px;border-radius:16px;border:2px solid #3b4a86;background:#121a4a;color:#fff;font-size:18px;margin:8px 0;text-align:center}
+.q{font-size:23px;font-weight:800;margin:10px 4px 14px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;padding:15px;margin:9px 0;border-radius:18px;border:2px solid #ffffff2a;background:#ffffff12;color:#fff;font-size:18px;font-weight:600;text-align:left;cursor:pointer}
+.opt:active{background:#fbbf2433;border-color:var(--gold)}
+.opt i{font-style:normal;font-size:30px}
+.bar{height:8px;background:#ffffff22;border-radius:8px;overflow:hidden;margin:6px 0}
+.bar div{height:100%;background:var(--gold);transition:width .3s}
+.pct{font-size:76px;font-weight:900;color:var(--gold);text-shadow:0 0 30px #fbbf2466;line-height:1}
+.rw{display:flex;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #eee3cc;font-size:15px;font-weight:600}
+.ok{color:#059669}.no{color:#e11d48}
+</style></head><body>
+<canvas id="snow"></canvas>
+<div id="app"></div>
+<script>
+const APP_LINK="https://t.me/MeloTop_bot/Archa"; // BotFather → /newapp dan keyin yozing
+const tg=window.Telegram&&window.Telegram.WebApp;
+if(tg){try{tg.ready();tg.expand();}catch(e){}}
+const BANK=[
+{q:"Qaysi rang senga eng yoqadi?",o:[["🌸", "Pushti"], ["🌿", "Yashil"], ["💙", "Moviy"], ["💜", "Binafsha"]]},
+{q:"Yangi yilni qayerda kutib olishni xohlaysan?",o:[["🏠", "Uyda"], ["🎆", "Shahar markazida"], ["🏔️", "Tog‘da"], ["✈️", "Sayohatda"]]},
+{q:"Qaysi faslni ko‘proq yoqtirasan?",o:[["🌸", "Bahor"], ["☀️", "Yoz"], ["🍂", "Kuz"], ["❄️", "Qish"]]},
+{q:"Bo‘sh vaqtingda nima qilasan?",o:[["🎮", "O‘yin o‘ynayman"], ["🎬", "Kino ko‘raman"], ["📚", "Kitob o‘qiyman"], ["⚽", "Sport qilaman"]]},
+{q:"Qaysi sovg‘a seni xursand qiladi?",o:[["🎧", "Quloqchin"], ["📚", "Kitob"], ["🎁", "Kutilmagan sovg‘a"], ["🧸", "Esdalik buyum"]]},
+{q:"Do‘stlar orasida qanday odamsan?",o:[["😂", "Hazilkash"], ["🧠", "Maslahatchi"], ["🎤", "Gapdon"], ["🤫", "Tinglovchi"]]},
+{q:"Qaysi ichimlikni tanlaysan?",o:[["🫖", "Choy"], ["☕", "Qahva"], ["🧃", "Sharbat"], ["💧", "Suv"]]},
+{q:"Sayohatga qayerga borarding?",o:[["🏖️", "Dengizga"], ["🏔️", "Tog‘ga"], ["🏙️", "Katta shaharga"], ["🌲", "Tabiat qo‘yniga"]]},
+{q:"Qaysi taomni tanlaysan?",o:[["🍕", "Pitsa"], ["🍔", "Burger"], ["🍚", "Osh"], ["🍜", "Lag‘mon"]]},
+{q:"Ertalab birinchi nima qilasan?",o:[["📱", "Telefonni ko‘raman"], ["🚿", "Yuvinaman"], ["🫖", "Choy ichaman"], ["😴", "Yana uxlayman"]]},
+{q:"Qaysi hayvonni yoqtirasan?",o:[["🐱", "Mushuk"], ["🐶", "It"], ["🐼", "Panda"], ["🐬", "Delfin"]]},
+{q:"Qaysi rangli kiyimni ko‘p tanlaysan?",o:[["⚫", "Qora"], ["⚪", "Oq"], ["🔵", "Ko‘k"], ["🟢", "Yashil"]]},
+{q:"Dam olishning eng yaxshi turi?",o:[["🏡", "Uyda hordiq"], ["🚶", "Sayr qilish"], ["🎮", "O‘yin"], ["🧳", "Sayohat"]]},
+{q:"Qaysi musiqani tinglaysan?",o:[["🎤", "Pop"], ["🎸", "Rok"], ["🎧", "Elektron"], ["🎼", "Klassik"]]},
+{q:"Qaysi ob-havo yoqadi?",o:[["☀️", "Quyoshli"], ["🌧️", "Yomg‘irli"], ["❄️", "Qorli"], ["🌤️", "Salqin"]]},
+{q:"Bir kun super qobiliyat bo‘lsa, qaysini tanlaysan?",o:[["🪽", "Uchish"], ["⏳", "Vaqtni to‘xtatish"], ["🫥", "Ko‘rinmaslik"], ["💪", "Kuchli bo‘lish"]]},
+{q:"Qaysi transportni tanlaysan?",o:[["🚗", "Mashina"], ["🚆", "Poyezd"], ["✈️", "Samolyot"], ["🚲", "Velosiped"]]},
+{q:"Qaysi bayramni kutasan?",o:[["🎄", "Yangi yil"], ["🎂", "Tug‘ilgan kun"], ["🎉", "Mustaqillik bayrami"], ["🌙", "Hayit"]]},
+{q:"Qaysi shirinlik yoqadi?",o:[["🍫", "Shokolad"], ["🍦", "Muzqaymoq"], ["🍰", "Tort"], ["🍪", "Pechenye"]]},
+{q:"Qaysi sport turi qiziq?",o:[["⚽", "Futbol"], ["🏀", "Basketbol"], ["🏊", "Suzish"], ["🏃", "Yugurish"]]},
+{q:"Kechqurun nimani afzal ko‘rasan?",o:[["📺", "Serial"], ["📖", "Kitob"], ["🎮", "O‘yin"], ["🌃", "Sayr"]]},
+{q:"Qaysi joyda yashashni xohlaysan?",o:[["🏙️", "Shaharda"], ["🏡", "Qishloqda"], ["🏝️", "Orolda"], ["🏔️", "Tog‘ etagida"]]},
+{q:"Telefoningda eng ko‘p nima qilasan?",o:[["💬", "Yozishaman"], ["🎵", "Musiqa tinglayman"], ["📸", "Rasmga olaman"], ["🎮", "O‘ynayman"]]},
+{q:"Qaysi rangdagi archa yoqadi?",o:[["💚", "Yashil"], ["❄️", "Oq"], ["💙", "Moviy"], ["💗", "Pushti"]]},
+{q:"Yangi yilda nimani tilaysan?",o:[["📚", "Yaxshi o‘qish"], ["🏆", "Muvaffaqiyat"], ["🌍", "Sayohat"], ["🤝", "Yaxshi do‘stlar"]]},
+{q:"Qaysi mashg‘ulotni o‘rganarding?",o:[["🎹", "Pianino"], ["🎨", "Rasm"], ["💻", "Dasturlash"], ["🗣️", "Yangi til"]]},
+{q:"Qaysi faslda tug‘ilgan kun yoqadi?",o:[["🌷", "Bahorda"], ["🌞", "Yozda"], ["🍁", "Kuzda"], ["☃️", "Qishda"]]},
+{q:"Qaysi nonushta yoqadi?",o:[["🥞", "Quymoq"], ["🍳", "Tuxum"], ["🥪", "Sendvich"], ["🥣", "Bo‘tqa"]]},
+{q:"Qaysi film janri yoqadi?",o:[["😂", "Komediya"], ["🧭", "Sarguzasht"], ["🕵️", "Detektiv"], ["🚀", "Fantastika"]]},
+{q:"Qaysi rang kayfiyatingni ko‘taradi?",o:[["💛", "Sariq"], ["💚", "Yashil"], ["💜", "Binafsha"], ["🧡", "To‘q sariq"]]},
+{q:"Do‘sting bilan nima qilish yoqadi?",o:[["⚽", "Birga o‘ynash"], ["🍔", "Birga ovqatlanish"], ["🎬", "Kino ko‘rish"], ["🚶", "Sayr qilish"]]},
+{q:"Qaysi sovuq ichimlik?",o:[["🥤", "Limonad"], ["🧋", "Milkshake"], ["🧃", "Sharbat"], ["🧊", "Muzdek suv"]]},
+{q:"Qaysi kasb qiziq tuyuladi?",o:[["👨‍🚀", "Astronavt"], ["🧑‍💻", "Dasturchi"], ["🧑‍⚕️", "Shifokor"], ["🎨", "Dizayner"]]},
+{q:"Qaysi tabiat manzarasi yoqadi?",o:[["🌊", "Dengiz"], ["🌳", "O‘rmon"], ["⛰️", "Tog‘"], ["🌅", "Quyosh botishi"]]},
+{q:"Qaysi payt samaraliroqsan?",o:[["🌅", "Ertalab"], ["☀️", "Kunduzi"], ["🌆", "Kechqurun"], ["🌙", "Tunda"]]},
+{q:"Qaysi o‘yin turini tanlaysan?",o:[["🧩", "Boshqotirma"], ["🏎️", "Poyga"], ["⚔️", "Sarguzasht"], ["⚽", "Sport"]]},
+{q:"Qaysi sovg‘ani berishni yoqtirasan?",o:[["🎁", "Kutilmagan sovg‘a"], ["🍫", "Shirinlik"], ["💌", "Tabriknoma"], ["🧸", "Yumshoq o‘yinchoq"]]},
+{q:"Qaysi rangdagi telefon g‘ilofi?",o:[["⚫", "Qora"], ["🔴", "Qizil"], ["🔵", "Ko‘k"], ["🌈", "Rang-barang"]]},
+{q:"Qaysi joyda rasmga tushasan?",o:[["🏞️", "Tabiatda"], ["🏙️", "Shaharda"], ["🏠", "Uyda"], ["🏛️", "Tarixiy joyda"]]},
+{q:"Qaysi taomni pishirishni o‘rganarding?",o:[["🍝", "Makaron"], ["🍰", "Tort"], ["🍲", "Sho‘rva"], ["🍣", "Sushi"]]},
+{q:"Qaysi biri senga mos?",o:[["🧭", "Reja bilan yuraman"], ["🎲", "Tavakkal qilaman"], ["🤝", "Maslahat so‘rayman"], ["💡", "O‘zim hal qilaman"]]},
+{q:"Qaysi rangli chiroqlar yoqadi?",o:[["✨", "Oltin"], ["💙", "Moviy"], ["💜", "Binafsha"], ["❤️", "Qizil"]]},
+{q:"Qaysi mashg‘ulot tinchlantiradi?",o:[["🎧", "Musiqa"], ["📖", "Kitob"], ["🌿", "Tabiat"], ["🧘", "Sokin dam"]]},
+{q:"Qaysi joyda uchrashishni tanlaysan?",o:[["☕", "Kafeda"], ["🌳", "Bog‘da"], ["🎳", "Ko‘ngilochar joyda"], ["🏠", "Uyda"]]},
+{q:"Qaysi meva yoqadi?",o:[["🍎", "Olma"], ["🍌", "Banan"], ["🍇", "Uzum"], ["🍊", "Mandarin"]]},
+{q:"Qaysi qahramon turi yoqadi?",o:[["🦸", "Superqahramon"], ["🧙", "Sehrgar"], ["🧑‍🚀", "Kashfiyotchi"], ["🕵️", "Detektiv"]]},
+{q:"Qaysi sovuq kun mashg‘uloti?",o:[["☃️", "Qor odam"], ["🛷", "Chana"], ["🫖", "Issiq choy"], ["🎮", "Uyda o‘yin"]]},
+{q:"Qaysi maqsadni birinchi bajargan bo‘larding?",o:[["🎓", "O‘qishni tugatish"], ["💼", "Yaxshi ish"], ["✈️", "Sayohat"], ["🏡", "Uy olish"]]},
+{q:"Qaysi rangdagi daftar?",o:[["💙", "Ko‘k"], ["💚", "Yashil"], ["💗", "Pushti"], ["🖤", "Qora"]]},
+{q:"Qaysi hayajonli mashg‘ulot?",o:[["🎢", "Attraksion"], ["🧗", "Tirmashish"], ["🚣", "Qayiq"], ["🏕️", "Lager"]]},
+{q:"Qaysi nonushta ichimligi?",o:[["🥛", "Sut"], ["🫖", "Choy"], ["☕", "Qahva"], ["🧃", "Sharbat"]]},
+{q:"Qaysi turdagi kitob?",o:[["🧙", "Fantastika"], ["🕵️", "Detektiv"], ["📘", "Ilmiy"], ["❤️", "Hikoya"]]},
+{q:"Qaysi musiqa asbobi?",o:[["🎸", "Gitara"], ["🎹", "Pianino"], ["🥁", "Baraban"], ["🎻", "Skripka"]]},
+{q:"Qaysi rangli shar?",o:[["🔴", "Qizil"], ["🟡", "Sariq"], ["🔵", "Ko‘k"], ["🟣", "Binafsha"]]},
+{q:"Qaysi sayohat usuli?",o:[["🚗", "Avtomobilda"], ["🚆", "Poyezdda"], ["✈️", "Samolyotda"], ["🚢", "Kemada"]]},
+{q:"Qaysi taomni tez-tez tanlaysan?",o:[["🍕", "Pitsa"], ["🥟", "Chuchvara"], ["🍜", "Lag‘mon"], ["🍚", "Osh"]]},
+{q:"Qaysi payt sayr yoqadi?",o:[["🌄", "Tongda"], ["☀️", "Kunduzi"], ["🌇", "Shomda"], ["🌙", "Kechasi"]]},
+{q:"Qaysi sovg‘a esda qoladi?",o:[["📷", "Birga tushgan surat"], ["💌", "Samimiy xat"], ["🎁", "Sovg‘a quti"], ["🎟️", "Tadbir chiptasi"]]},
+{q:"Qaysi rangdagi yulduz?",o:[["⭐", "Oltin"], ["🤍", "Oq"], ["💙", "Moviy"], ["💗", "Pushti"]]},
+{q:"Qaysi mashg‘ulotni do‘sting bilan qilasan?",o:[["🎮", "O‘yin"], ["📸", "Suratga tushish"], ["⚽", "Sport"], ["🍳", "Ovqat tayyorlash"]]},
+{q:"Qaysi joyda dam olasan?",o:[["🏖️", "Sohilda"], ["🌲", "O‘rmonda"], ["🏡", "Uyda"], ["🏨", "Mehmonxonada"]]},
+{q:"Qaysi hayvon tezroq yoqadi?",o:[["🦊", "Tulki"], ["🐻", "Ayiq"], ["🐰", "Quyon"], ["🦁", "Sher"]]},
+{q:"Qaysi rangli yurak?",o:[["❤️", "Qizil"], ["💛", "Sariq"], ["💙", "Ko‘k"], ["💜", "Binafsha"]]},
+{q:"Qaysi taomni mehmonlarga tortasan?",o:[["🍰", "Tort"], ["🍇", "Mevalar"], ["🍲", "Issiq taom"], ["🍬", "Shirinlik"]]},
+{q:"Qaysi mavzu haqida gaplashish yoqadi?",o:[["🚀", "Kelajak"], ["🎮", "O‘yinlar"], ["🎬", "Filmlar"], ["🌍", "Sayohat"]]},
+{q:"Qaysi joyda kitob o‘qiysan?",o:[["🛏️", "Xonamda"], ["🌳", "Bog‘da"], ["📚", "Kutubxonada"], ["☕", "Kafeda"]]},
+{q:"Qaysi rangli bezak?",o:[["🔔", "Oltin"], ["❄️", "Kumush"], ["🎀", "Pushti"], ["🌟", "Rangli"]]},
+{q:"Qaysi faoliyatni tanlaysan?",o:[["🧑‍🍳", "Pishirish"], ["🧑‍🎨", "Chizish"], ["🧑‍🔬", "Tajriba"], ["🧑‍💻", "Kod yozish"]]},
+{q:"Qaysi ichimlik qishda yoqadi?",o:[["🍵", "Ko‘k choy"], ["☕", "Kakao"], ["🫖", "Qora choy"], ["🥛", "Issiq sut"]]},
+{q:"Qaysi joyni suratga olasan?",o:[["🌅", "Tong manzarasi"], ["🌃", "Tungi shahar"], ["🌸", "Gullar"], ["🐾", "Hayvonlar"]]},
+{q:"Qaysi turdagi musiqa kayfiyat beradi?",o:[["🎉", "Quvnoq"], ["🎹", "Sokin"], ["🥁", "Jo‘shqin"], ["🎻", "Mayin"]]},
+{q:"Qaysi sovg‘ani o‘zing yasaysan?",o:[["🎨", "Rasm"], ["🧶", "Qo‘l mehnati"], ["🍪", "Pishiriq"], ["💌", "Xat"]]},
+{q:"Qaysi rangdagi sharflar?",o:[["🧣", "Qizil"], ["🧣", "Ko‘k"], ["🧣", "Yashil"], ["🧣", "Oq"]]},
+{q:"Qaysi mashg‘ulotni sinab ko‘rasan?",o:[["🛼", "Rolik"], ["🛹", "Skeyt"], ["🎯", "Kamondan otish"], ["🏸", "Badminton"]]},
+{q:"Qaysi joyda yangi do‘st orttirasan?",o:[["🏫", "Maktabda"], ["⚽", "Sportda"], ["🎨", "To‘garakda"], ["🌐", "Onlayn guruhda"]]},
+{q:"Qaysi mevali sharbat?",o:[["🍊", "Apelsin"], ["🍎", "Olma"], ["🍑", "Shaftoli"], ["🍍", "Ananas"]]},
+{q:"Qaysi rangli osmon?",o:[["🌌", "Yulduzli tun"], ["🌅", "Tonggi"], ["🌤️", "Moviy"], ["🌧️", "Bulutli"]]},
+{q:"Qaysi ishni birga qilish maroqli?",o:[["🧩", "Boshqotirma"], ["🍕", "Ovqat tayyorlash"], ["🚴", "Velosiped"], ["🎤", "Karaoke"]]},
+{q:"Qaysi o‘yinchoq yoqadi?",o:[["🧸", "Ayiqcha"], ["🚗", "Mashina"], ["🧩", "Konstruktor"], ["🤖", "Robot"]]},
+{q:"Qaysi rangli sovg‘a qog‘ozi?",o:[["❤️", "Qizil"], ["💚", "Yashil"], ["💙", "Ko‘k"], ["✨", "Oltin"]]},
+{q:"Qaysi mavsumiy taom?",o:[["🍉", "Tarvuz"], ["🍓", "Qulupnay"], ["🌰", "Yong‘oq"], ["🍊", "Mandarin"]]},
+{q:"Qaysi sportni tomosha qilasan?",o:[["⚽", "Futbol"], ["🏎️", "Avtopoyga"], ["🎾", "Tennis"], ["🏐", "Voleybol"]]},
+{q:"Qaysi joyda yangi yil bezagi ko‘rishni istaysan?",o:[["🏬", "Savdo markazi"], ["🏙️", "Maydon"], ["🏠", "Uy"], ["🎡", "Istirohat bog‘i"]]},
+{q:"Qaysi rangli choyshab?",o:[["🤍", "Oq"], ["💙", "Ko‘k"], ["💚", "Yashil"], ["💜", "Binafsha"]]},
+{q:"Qaysi kasbda ijod ko‘p?",o:[["🎬", "Rejissyor"], ["🎨", "Rassom"], ["🎼", "Musiqachi"], ["✍️", "Yozuvchi"]]},
+{q:"Qaysi hayvonni ko‘rishni istaysan?",o:[["🐘", "Fil"], ["🦒", "Jirafa"], ["🐧", "Pingvin"], ["🦋", "Kapalak"]]},
+{q:"Qaysi dam olish kuni reja?",o:[["🧹", "Xonani tartiblash"], ["🚶", "Sayr"], ["🎮", "O‘yin"], ["📺", "Film"]]},
+{q:"Qaysi rangli muzqaymoq?",o:[["🍓", "Qulupnay"], ["🍫", "Shokolad"], ["🍋", "Limon"], ["🍦", "Vanil"]]},
+{q:"Qaysi mashg‘ulotda vaqt tez o‘tadi?",o:[["🎮", "O‘yin"], ["🎨", "Rasm"], ["🎵", "Musiqa"], ["💬", "Suhbat"]]},
+{q:"Qaysi joyni kashf qilasan?",o:[["🏰", "Qadimiy qal’a"], ["🌋", "Vulqon atrofi"], ["🌊", "Okean sohili"], ["🌲", "O‘rmon"]]},
+{q:"Qaysi rangli ruchka?",o:[["🔵", "Ko‘k"], ["⚫", "Qora"], ["🔴", "Qizil"], ["🟢", "Yashil"]]},
+{q:"Qaysi taomni do‘sting bilan bo‘lishasan?",o:[["🍕", "Pitsa"], ["🍟", "Kartoshka fri"], ["🍰", "Tort"], ["🍿", "Popkorn"]]},
+{q:"Qaysi bayram bezagi?",o:[["🎈", "Sharlar"], ["✨", "Chiroqlar"], ["🎀", "Lentalar"], ["⭐", "Yulduzlar"]]},
+{q:"Qaysi ertalabki odat foydali?",o:[["💧", "Suv ichish"], ["🧘", "Badantarbiya"], ["📖", "Reja tuzish"], ["🌞", "Sayr"]]},
+{q:"Qaysi rangli daftar muqovasi?",o:[["🌈", "Kamalak"], ["🌌", "Yulduzli"], ["🌸", "Gulli"], ["🟦", "Oddiy ko‘k"]]},
+{q:"Qaysi joyda vaqt o‘tkazish yoqadi?",o:[["📚", "Kutubxona"], ["🌳", "Park"], ["🎮", "O‘yin markazi"], ["🏠", "Uy"]]},
+{q:"Qaysi ijodiy ishni qilasan?",o:[["🎥", "Video olish"], ["🎨", "Rasm chizish"], ["🎼", "Musiqa yaratish"], ["✍️", "Hikoya yozish"]]},
+{q:"Qaysi shirinlikni tanlaysan?",o:[["🍩", "Ponchik"], ["🧁", "Keks"], ["🍮", "Puding"], ["🍯", "Asal"]]},
+{q:"Qaysi qishki kiyim?",o:[["🧥", "Kurtka"], ["🧤", "Qo‘lqop"], ["🧣", "Sharf"], ["🧢", "Bosh kiyim"]]},
+{q:"Qaysi rangli gul?",o:[["🌹", "Qizil atirgul"], ["🌻", "Kungaboqar"], ["🌷", "Lola"], ["🌼", "Moychechak"]]}
+];
+let Q=[];
+const pickQuestions=()=>{const a=Array.from({length:BANK.length},(_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a.slice(0,10);};
+const setQuestions=ids=>{Q=ids.map(i=>BANK[i]);};
+const TREE=[["#fbcfe8","#ec4899"],["#6ee7b7","#047857"],["#93c5fd","#1d4ed8"],["#ddd6fe","#7c3aed"]];
+const SKY=["#0a1038","#1b1040","#082a36","#2a0f22"];
+const GIFT=["#ef4444","#06b6d4","#a855f7","#22c55e"];
+const BALL=[["#fde047","#d97706"],["#f87171","#b91c1c"],["#93c5fd","#2563eb"],["#d8b4fe","#9333ea"],["#fb7185","#be185d"],["#fdba74","#ea580c"]];
+const OP=[[180,150],[148,225],[212,225],[105,325],[180,310],[255,325],[70,380],[135,372],[225,372],[290,380]];
+const AV=["#ec4899","#f97316","#8b5cf6","#0ea5e9","#10b981"];
+
+const $=document.getElementById("app");
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const hex=t=>Array.from(new TextEncoder().encode(t)).map(b=>b.toString(16).padStart(2,"0")).join("");
+const unhex=h=>{try{return new TextDecoder().decode(new Uint8Array(h.match(/../g).map(x=>parseInt(x,16))));}catch(e){return "Do‘sting";}};
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d;}catch(e){return d;}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+const API_URL=""; // server manzili, masalan "https://sizning-server.uz" (bo‘sh bo‘lsa — mahalliy rejim)
+const api=async(p,b)=>{const r=await fetch(API_URL+p,{method:b?"POST":"GET",headers:{"Content-Type":"application/json","x-init-data":(tg&&tg.initData)||""},body:b?JSON.stringify(b):undefined});if(!r.ok)throw 0;return r.json();};
+const REG=["Toshkent shahri","Toshkent viloyati","Andijon","Buxoro","Farg‘ona","Jizzax","Xorazm","Namangan","Navoiy","Qashqadaryo","Qoraqalpog‘iston","Samarqand","Sirdaryo","Surxondaryo"];
+const NY=new Date(new Date().getMonth()===11?new Date().getFullYear()+1:new Date().getFullYear(),0,1);
+async function regions(){let d;try{d=await api("/api/regions");}catch(e){d=[];}
+ $.innerHTML='<div class="brand">🏙️ Viloyatlar bellashuvi</div><h1>Viloyating nechanchi o‘rinda?</h1><div class="sheet">'+(d.length?d.map((r,i)=>'<div class="row"><span>'+(i+1)+'.</span><span>'+esc(r.region)+'</span><span class="sc'+(i<3?" g":"")+'">'+r.avg+'/10 · '+r.players+' 👥</span></div>').join(""):'<p>Hali maʼlumot yo‘q (server ulanmagan yoki hech kim o‘ynamagan).</p>')+'</div><button class="btn w" id="bk">⬅️ Orqaga</button>';
+ document.getElementById("bk").onclick=()=>dash();}
+const qcode=ids=>ids.map(i=>i.toString(36).padStart(2,"0")).join("");
+const payload=m=>"c"+m.a.join("")+hex(m.name.slice(0,10))+"q"+qcode(m.qs||Array.from({length:10},(_,i)=>i));
+
+function star(cx,cy,R,r){let p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,k=i%2?r:R;p.push((cx+k*Math.cos(a)).toFixed(1)+","+(cy+k*Math.sin(a)).toFixed(1));}return p.join(" ");}
+
+function tree(a,ph){
+ const h=i=>a[i]!==undefined,c=TREE[h(0)?a[0]:0];
+ let s='<svg class="tree" viewBox="0 0 360 470"><defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></linearGradient><filter id="gl"><feGaussianBlur stdDeviation="6"/></filter>';
+ BALL.forEach((b,i)=>s+='<radialGradient id="b'+i+'" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="'+b[0]+'"/><stop offset="1" stop-color="'+b[1]+'"/></radialGradient>');
+ s+='</defs><rect width="360" height="470" rx="26" fill="'+SKY[h(5)?a[5]:0]+'"/>';
+ s+='<rect x="52" y="120" width="5" height="300" fill="#141a45"/><ellipse cx="54" cy="205" rx="11" ry="7" fill="#141a45"/><ellipse cx="54" cy="262" rx="9" ry="6" fill="#141a45"/>';
+ for(let i=0;i<14;i++){const w=26+i*7%18,x=i*27-6,hh=50+(i*37)%90;s+='<rect x="'+x+'" y="'+(430-hh)+'" width="'+w+'" height="'+hh+'" fill="#12184a"/>';for(let k=0;k<hh/16|0;k++)if((i+k)%3)s+='<rect x="'+(x+5)+'" y="'+(438-hh+k*16)+'" width="4" height="5" fill="#fde68a" opacity=".8"/>';}
+ s+='<polygon points="'+star(180,48,34,15)+'" fill="#fbbf24" filter="url(#gl)" opacity=".8"/>';
+ [[70,190,80,9],[135,290,115,11],[205,395,150,13]].forEach(t=>{const [top,bot,hf,n]=t,l=180-hf,st=hf*2/n;let d="M180 "+top+" L"+l+" "+bot;for(let i=0;i<n;i++)d+=" Q"+(l+st*i+st/2)+" "+(bot+16)+" "+(l+st*(i+1))+" "+bot;s+='<path d="'+d+' Z" fill="url(#tg)" stroke="#fff3" stroke-width="2"/>';});
+ const g=h(1)?a[1]:0,gs=[["#fff","1 9",5],["#fde047","1 11",6],["#fbbf24","0",4],["#fb7185","8 6",4]][g];
+ s+='<path d="M125 170 Q180 200 235 170 M85 262 Q180 308 275 262 M48 350 Q180 420 312 350" fill="none" stroke="'+gs[0]+'" stroke-width="'+gs[2]+'" stroke-dasharray="'+gs[1]+'" stroke-linecap="round"/>';
+ OP.forEach((p,i)=>{
+  if(h(i)){const bi=(a[i]+i)%6;s+='<rect x="'+(p[0]-5)+'" y="'+(p[1]-31)+'" width="10" height="9" rx="2" fill="#fbbf24"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="23" fill="url(#b'+bi+')"/><text x="'+p[0]+'" y="'+(p[1]+8)+'" font-size="23" text-anchor="middle">'+Q[i].o[a[i]][0]+'</text>';}
+  else if(ph)s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="21" fill="#ffffff18" stroke="#fff6" stroke-dasharray="4 4"/><text x="'+p[0]+'" y="'+(p[1]+7)+'" font-size="20" text-anchor="middle" fill="#fff9">?</text>';});
+ s+='<polygon points="'+star(180,48,27,12)+'" fill="#fcd34d" stroke="#f59e0b" stroke-width="2"/>';
+ s+='<path d="M0 425 Q180 395 360 425 V470 H0Z" fill="#f1f5ff"/>';
+ const gc=GIFT[h(4)?a[4]:0];
+ s+='<rect x="30" y="405" width="46" height="40" fill="'+gc+'"/><rect x="49" y="405" width="8" height="40" fill="#fde047"/><rect x="285" y="415" width="50" height="32" fill="#06b6d4"/><rect x="306" y="415" width="8" height="32" fill="#fff"/>';
+ return s+'</svg>';
+}
+
+let sn=[],cv=document.getElementById("snow"),cx=cv.getContext("2d"),SC=1;
+function rs(){cv.width=innerWidth;cv.height=innerHeight;}rs();addEventListener("resize",rs);
+for(let i=0;i<60;i++)sn.push({x:Math.random(),y:Math.random(),r:1+Math.random()*2.5,v:.0006+Math.random()*.0012});
+(function f(){cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle="#ffffffcc";sn.forEach(s=>{s.y+=s.v*SC*16;if(s.y>1){s.y=0;s.x=Math.random();}cx.beginPath();cx.arc(s.x*cv.width,s.y*cv.height,s.r,0,7);cx.fill();});requestAnimationFrame(f);})();
+
+let me=ld("lo_me",null),inc=null,rin=null,st={i:0,a:[],name:"",g:[],qs:[]},timer=null;
+if(me&&!Array.isArray(me.qs)){me.qs=Array.from({length:10},(_,i)=>i);save();}if(me)setQuestions(me.qs);
+(function(){const p=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param)||location.hash.slice(1);const m=/^c([0-3]{10})([0-9a-f]*?)q([0-9a-z]{20})$/.exec(p||"");if(m){const ids=m[3].match(/../g).map(x=>parseInt(x,36));inc={a:m[1].split("").map(Number),name:unhex(m[2]),qs:ids,uid:0};setQuestions(ids);}else{const oldm=/^c([0-3]{10})([0-9a-f]*?)(?:x(\d+))?$/.exec(p||"");if(oldm){const ids=Array.from({length:10},(_,i)=>i);inc={a:oldm[1].split("").map(Number),name:unhex(oldm[2])||"Do‘sting",qs:ids,uid:oldm[3]||0};setQuestions(ids);}}const r=/^r([0-3]{10})([0-9a-z]{20})-([0-9a-f]{4})-([0-9a-f]*)$/.exec(p||"");if(r){const ids=r[2].match(/../g).map(x=>parseInt(x,36));rin={g:r[1].split("").map(Number),n:r[4]?unhex(r[4]):"Do‘st",w:"",sig:r[3],qs:ids};setQuestions(ids);}})();
+
+function link(){const p=payload(me);return APP_LINK.includes("YOUR_BOT")?location.href.split("#")[0]+"#"+p:APP_LINK+"?startapp="+p;}
+function share(){const L=link(),u="https://t.me/share/url?url="+encodeURIComponent(L)+"&text="+encodeURIComponent("🎄 THE LAST ORNAMENT: meni qanchalik bilasan? Archamni oching!");
+ if(tg&&tg.openTelegramLink)tg.openTelegramLink(u);else if(navigator.share)navigator.share({url:L,text:"🎄 Meni qanchalik bilasan?"}).catch(()=>{});else copy();}
+function copy(){const L=link();try{navigator.clipboard.writeText(L);}catch(e){}const b=document.getElementById("cp");if(b)b.textContent="✅ Nusxalandi";}
+
+function welcome(){
+ clearInterval(timer);
+ $.innerHTML='<div class="brand">🎄 Yangi yil o‘yini</div><h1 class="big">THE LAST ORNAMENT</h1><p class="sub">Do‘sting seni qanchalik biladi?</p>'+tree([0,1,2,3,0,1,2,3,0,1]).replace('<svg','<svg style="max-width:300px"')+
+ '<div class="sheet"><b>🎄 1. Archangni yarat</b><br>10 ta savolga javob ber — har javob archangga ornament bo‘lib osiladi.<br><br><b>🔗 2. Do‘stingga yubor</b><br>Maxsus havola orqali do‘sting senga tegishli savollarga javob beradi.<br><br><b>🎯 3. Moslik foizi</b><br>Qancha to‘g‘ri topsa, do‘stlik mosligi shuncha baland!</div>'+
+ '<input id="nm" type="text" maxlength="10" placeholder="Ismingni yoz" value="'+esc(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user?tg.initDataUnsafe.user.first_name:"")+'"><button class="btn" id="go">🎄 Archamni yaratish</button>';
+ document.getElementById("go").onclick=()=>{st.name=(document.getElementById("nm").value.trim()||"Do‘sting").slice(0,10);st.i=0;st.a=[];st.qs=pickQuestions();setQuestions(st.qs);quiz(false);};
+}
+
+function quiz(fr){
+ clearInterval(timer);
+ const arr=fr?st.g:st.a,i=st.i,q=Q[i];
+ $.innerHTML='<div class="brand">'+(fr?"🎯 "+esc(inc.name)+"ni qanchalik bilasan?":"🎄 Archangni yarat")+'</div><div class="bar"><div style="width:'+(i*10)+'%"></div></div><div class="sub">Savol '+(i+1)+' / 10</div>'+tree(arr,true).replace('<svg','<svg style="max-width:260px"')+
+ '<div class="q">'+(fr?esc(inc.name)+' uchun: ':"")+q.q+'</div>'+(fr?'':'<button class="lnk" id="swap">🔄 Savolni almashtirish</button>')+q.o.map((o,k)=>'<button class="opt" data-k="'+k+'"><i>'+o[0]+'</i>'+o[1]+'</button>').join("");
+ $.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(tg&&tg.HapticFeedback)try{tg.HapticFeedback.impactOccurred("light");}catch(e){}
+  arr[i]=+b.dataset.k;st.i++;if(st.i<10)quiz(fr);else if(fr)result();else{me={name:st.name,a:st.a.slice(),qs:st.qs.slice(),region:st.region||(me&&me.region)||"",uid:tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user?tg.initDataUnsafe.user.id:0};save();dash();}});
+ const sw=document.getElementById("swap");if(sw)sw.onclick=()=>{const used=new Set(fr?inc.qs:st.qs);const pool=Array.from({length:BANK.length},(_,j)=>j).filter(j=>!used.has(j));if(!pool.length)return;const next=pool[Math.floor(Math.random()*pool.length)];if(fr){inc.qs[i]=next;setQuestions(inc.qs);}else{st.qs[i]=next;setQuestions(st.qs);}quiz(fr);};
+}
+
+function weekKey(){const d=new Date();const x=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));x.setUTCDate(x.getUTCDate()+4-(x.getUTCDay()||7));const y=new Date(Date.UTC(x.getUTCFullYear(),0,1));return x.getUTCFullYear()+"-W"+String(Math.ceil((((x-y)/86400000)+1)/7)).padStart(2,"0");}
+function dash(srv){
+ if(me&&me.qs)setQuestions(me.qs);
+ const fk="lo_f_"+payload(me),fr=(me.friends||[]).slice().sort((a,b)=>b.s-a.s),n=fr.length,wl=(me.friends||[]).filter(f=>f.w).map(f=>f.n+": "+f.w),wb=!wl.length?"Hali tilak yo‘q · do‘stlaring o‘yindan keyin tilak qoldiradi":wl.map(w=>"💌 "+esc(w)).join("<br>");
+ const lv=n>=10?["🥇","Oltin archa",10,"Maksimal daraja!"]:n>=3?["🥈","Kumush archa",10,"yana "+(10-n)+" ta do‘st → 🥇 Oltin archa"]:["🥉","Bronza archa",3,"yana "+(3-n)+" ta do‘st → 🥈 Kumush archa"];
+ $.innerHTML='<div class="brand">🎄 Mening Archam</div><h1>'+esc(me.name)+'ning archasi</h1><div class="sub">👥 '+n+' ta yaqining archangni bezadi</div>'+
+ '<div class="cd"><small>⏳ YANGI YILGACHA</small><div class="g"><span id="d">0<i>kun</i></span><span id="h">0<i>soat</i></span><span id="m">0<i>daq</i></span><span id="s">0<i>son</i></span></div></div>'+tree(me.a)+
+ '<div class="sheet" style="margin-top:-6px"><button class="btn" id="sh">📤 Do‘stlar va guruhlarga</button><button class="btn w" id="ch">📢 Kanalimga joylash</button><div style="text-align:center"><button class="lnk" id="cp">Havolani nusxalash</button></div></div>'+
+ '<div class="sheet"><span class="lv">'+lv[0]+' '+lv[1]+'</span><div class="prog"><div style="width:'+Math.min(100,n/lv[2]*100)+'%"></div></div><b>'+lv[3]+'</b><br><span style="color:#64748b">🎄 '+n+' ta o‘yinchi</span></div>'+
+ '<div class="sheet"><div class="ttl">🏆 Haftalik bellashuv</div><b>'+(me.weekly&&me.weekly.week===weekKey()?me.weekly.points:0)+' ball</b><p style="color:#64748b;font-size:13px">Har bir yangi do‘st natija yuborganda 1 ball. Hozircha bu hisob faqat shu qurilmada saqlanadi. Umumiy TOP-10 uchun server va ma’lumotlar bazasi kerak.</p></div>'+
+ '<div class="box"><div class="ic">💌</div><div><b style="font-size:22px">Tilaklar qutisi</b><br><span style="color:#64748b">'+wb+'</span></div></div>'+
+ '<div class="card2" id="rg"><span style="font-size:42px">🪞</span><div><b>Do‘stlaring nazarida sen</b><span>Har savolda ko‘pchilik nimani tanladi</span></div></div><div class="sheet"><div class="ttl">Kim meni yaxshi biladi? <span class="lv" style="font-size:16px">'+n+'</span></div>'+(n?fr.map((f,i)=>'<div class="row"><span>'+["🥇","🥈","🥉"][i]+'</span><div class="av" style="background:'+AV[i%5]+'">'+esc(f.n[0]||"?").toUpperCase()+'</div><span>'+esc(f.n)+'</span><span class="sc'+(f.s>=7?" g":"")+'">'+f.s+'/10</span></div>').join(""):'<p style="color:#64748b">Hali hech kim o‘ynamadi. Do‘stlaring o‘ynab bo‘lgach natijani senga yuboradi — shu yerda ko‘rinadi 👇</p>')+'</div>'+
+ '<button class="lnk l" id="re">🔄 Archani qaytadan yasash</button><button class="lnk l" id="ed">✏️ Javoblarni o‘zgartirish</button><button class="lnk l d" id="rm">🗑️ Archani olib tashlash</button>';
+ document.getElementById("sh").onclick=share;document.getElementById("ch").onclick=share;document.getElementById("cp").onclick=copy;
+ document.getElementById("re").onclick=document.getElementById("ed").onclick=()=>{st.name=me.name;st.i=0;st.a=[];st.qs=me.qs.slice();setQuestions(st.qs);quiz(false);};
+ document.getElementById("rm").onclick=()=>{me=null;sv("lo_me",null);welcome();};
+ document.getElementById("rg").onclick=insights;
+ const t=()=>{const now=new Date(),d=Math.max(0,NY-now),p=(x,id,v)=>{const e=document.getElementById(id);if(e)e.firstChild.nodeValue=v;};
+  p(0,"d",Math.floor(d/864e5));p(0,"h",String(Math.floor(d/36e5)%24).padStart(2,"0"));p(0,"m",String(Math.floor(d/6e4)%60).padStart(2,"0"));p(0,"s",String(Math.floor(d/1e3)%60).padStart(2,"0"));};
+ t();timer=setInterval(t,1000);if(API_URL&&!srv)api("/api/me").then(d=>dash(d)).catch(()=>{});
+}
+
+function intro(){
+ setQuestions(inc.qs);
+ $.innerHTML='<div class="brand">🎄 THE LAST ORNAMENT</div><h1>'+esc(inc.name)+'ning archasi</h1><p class="sub">'+esc(inc.name)+' seni sinamoqchi! U nimalarni tanlagan?</p>'+tree([],true)+
+ '<div class="sheet">10 ta savolda <b>'+esc(inc.name)+'</b> qaysi variantni tanlaganini top. Hammasini topsang — 100% do‘stlik!</div><input id="nm" type="text" maxlength="10" placeholder="Ismingni yoz" value="'+esc(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user?tg.initDataUnsafe.user.first_name:"")+'"><button class="btn" id="go">🎯 Boshlash</button>';
+ document.getElementById("go").onclick=()=>{st.name=(document.getElementById("nm").value.trim()||"Do‘st").slice(0,10);st.i=0;st.g=[];setQuestions(inc.qs);quiz(true);};
+}
+
+function result(){
+ const o=inc.a,g=st.g,n=g.filter((v,i)=>v===o[i]).length,p=n*10;
+ const k="lo_f_"+payload(inc),l=ld(k,[]).filter(x=>x.n!==st.name);l.push({n:st.name,s:n});sv(k,l);if(API_URL&&inc.uid)api("/api/guess",{owner:inc.uid,g,name:st.name}).catch(()=>{});
+ const m=p>=90?"Siz haqiqiy jondosh do‘stlarsiz! 💞":p>=70?"Bir-biringizni juda yaxshi bilasiz! 🌟":p>=50?"Yomon emas, lekin ko‘proq gaplashing 😉":p>=30?"Tanishish uchun hali ko‘p narsa bor 🎁":"Bir-biringizni yaqinroq o‘rganing! 🙈";
+ $.innerHTML='<div class="brand">🎯 Do‘stlik mosligi</div><h1>'+esc(inc.name)+' bilan</h1><div class="pct">'+p+'%</div><div class="sub">'+n+' / 10 javob to‘g‘ri</div><p style="font-weight:700">'+m+'</p>'+tree(o).replace('<svg','<svg style="max-width:300px"')+
+ '<div class="sheet">'+Q.map((q,i)=>'<div class="rw"><span>'+(i+1)+'.</span><span>'+q.o[o[i]][0]+' '+q.o[o[i]][1]+'</span><span style="margin-left:auto" class="'+(g[i]===o[i]?'ok">✓':'no">✗ '+q.o[g[i]][0])+'</span></div>').join("")+'</div><div class="sheet"><b>💌 Tilak qoldir</b> <span style="color:#64748b">(ixtiyoriy)</span><input id="wt" type="text" maxlength="120" placeholder="Do‘stingga iliq so‘z..." style="background:#fff;color:#16302b;border-color:#e7dcc3"><button class="btn" id="ws">📤 Natijani yuborish</button><div style="color:#64748b;font-size:14px">Natija va tilak seni sinagan do‘stingga Telegram orqali boradi — uning reytingida ko‘rinasan.</div></div><button class="btn" id="mine">🎄 O‘z archamni yaratish</button>';
+ document.getElementById("ws").onclick=function(){const w=document.getElementById("wt").value.trim().slice(0,40),P="r"+g.join("")+qcode(inc.qs)+"-"+sig(inc.a,inc.qs)+"-"+hex(st.name.slice(0,8)),L=APP_LINK.includes("YOUR_BOT")?location.href.split("#")[0]+"#"+P:APP_LINK+"?startapp="+P,u="https://t.me/share/url?url="+encodeURIComponent(L)+"&text="+encodeURIComponent("🎄 Men "+inc.name+" archasini "+p+"% topdim!"+(w?"\n💌 "+w:"")+"\nNatijamni ko‘r 👇");if(tg&&tg.openTelegramLink)tg.openTelegramLink(u);else if(navigator.share)navigator.share({url:L,text:"🎄 Natijam"}).catch(()=>{});else{try{navigator.clipboard.writeText(L);}catch(e){}this.textContent="✅ Havola nusxalandi";}};
+ document.getElementById("mine").onclick=()=>{inc=null;me?dash():welcome();};
+}
+
+function sig(a,ids){const z=a.reduce((x,v,i)=>x+(v+1)*(i*7+3)+(ids[i]+1)*(i+11),0);return((z*2654435761)>>>0).toString(16).slice(-4).padStart(4,"0");}
+function save(){sv("lo_me",me);try{if(tg&&tg.CloudStorage){const s=JSON.stringify(me);if(s.length<3900)tg.CloudStorage.setItem("me",s);}}catch(e){}}
+function toast(m){$.insertAdjacentHTML("afterbegin",'<div class="sheet" style="text-align:center;font-weight:700;margin-top:0">'+m+'</div>');}
+function insights(){const fr=me.friends||[];
+ $.innerHTML='<div class="brand">🪞 Do‘stlaring nazarida sen</div><h1>Ko‘pchilik nimani tanladi?</h1>'+(fr.length?'<div class="sheet">'+Q.map((q,i)=>{const c=[0,0,0,0];fr.forEach(f=>c[f.g[i]]++);const t=c.indexOf(Math.max(...c)),ok=t===me.a[i];return '<div class="rw"><span>'+(i+1)+'.</span><span style="flex:1">'+q.q+'<br><small style="color:#64748b">Do‘stlar: '+q.o[t][0]+' '+q.o[t][1]+' ('+c[t]+'/'+fr.length+') · Sen: '+q.o[me.a[i]][0]+' '+q.o[me.a[i]][1]+'</small></span><span class="'+(ok?'ok">✓':'no">✗')+'</span></div>';}).join("")+'</div>':'<div class="sheet">Hali hech kim o‘ynamadi. Archangni do‘stlarga yubor!</div>')+'<button class="btn w" id="bk">⬅️ Orqaga</button>';
+ document.getElementById("bk").onclick=()=>dash();}
+function boot(){
+ if(rin){
+  if(me&&sig(me.a,me.qs)===rin.sig){const s=rin.g.filter((v,i)=>v===me.a[i]&&rin.qs[i]===me.qs[i]).length;me.friends=(me.friends||[]).filter(f=>f.n!==rin.n).concat([{n:rin.n,s:s,g:rin.g,w:rin.w,week:weekKey(),ts:Date.now()}]);me.weekly=me.weekly&&me.weekly.week===weekKey()?me.weekly:{week:weekKey(),points:0,players:[]};me.weekly.players=(me.weekly.players||[]).filter(x=>x.n!==rin.n).concat([{n:rin.n,points:1,ts:Date.now()}]);me.weekly.points=(me.weekly.players||[]).reduce((a,x)=>a+x.points,0);save();dash();toast("🎉 "+esc(rin.n)+" natijasi qo‘shildi: "+s+"/10");}
+  else if(me){dash();toast("Bu natija boshqa archaga tegishli 🤔");}
+  else{welcome();toast("Avval o‘z archangni yarat — do‘stlar natijasi shundan keyin qo‘shiladi");}
+ }else if(inc&&!(me&&payload(me)===payload(inc)))intro();else if(me)dash();else welcome();}
+let booted=0;const go1=()=>{if(!booted){booted=1;boot();}};
+if(!me&&tg&&tg.CloudStorage){try{tg.CloudStorage.getItem("me",(e,v)=>{if(!e&&v){try{me=JSON.parse(v);sv("lo_me",me);}catch(x){}}go1();});setTimeout(go1,1500);}catch(e){go1();}}else go1();
+</script></body></html>
